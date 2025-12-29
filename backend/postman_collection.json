@@ -1,0 +1,503 @@
+{
+  "info": {
+    "_postman_id": "aiot-smart-home-backend",
+    "name": "AIoT Smart Home API",
+    "description": "Complete API collection for the AIoT Smart Home backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000/api/v1"
+    },
+    {
+      "key": "accessToken",
+      "value": ""
+    },
+    {
+      "key": "refreshToken",
+      "value": ""
+    },
+    {
+      "key": "homeId",
+      "value": ""
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\",\n  \"full_name\": \"Test User\",\n  \"phone\": \"+1234567890\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var response = pm.response.json();",
+                  "if (response.data) {",
+                  "  pm.collectionVariables.set('accessToken', response.data.access_token);",
+                  "  pm.collectionVariables.set('refreshToken', response.data.refresh_token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john@smarthome.demo\",\n  \"password\": \"demo123456\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh_token\": \"{{refreshToken}}\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/refresh"
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/auth/me"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Get Dashboard Summary",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/dashboard/summary?home_id={{homeId}}",
+              "query": [{"key": "home_id", "value": "{{homeId}}"}]
+            }
+          }
+        },
+        {
+          "name": "Get Weather",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/dashboard/weather?home_id={{homeId}}",
+              "query": [{"key": "home_id", "value": "{{homeId}}"}]
+            }
+          }
+        },
+        {
+          "name": "Get Quick Stats",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/dashboard/quick-stats?home_id={{homeId}}",
+              "query": [{"key": "home_id", "value": "{{homeId}}"}]
+            }
+          }
+        },
+        {
+          "name": "Update Home Settings",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ecoMode\": true,\n  \"nightMode\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/dashboard/settings?home_id={{homeId}}",
+              "query": [{"key": "home_id", "value": "{{homeId}}"}]
+            }
+          }
+        },
+        {
+          "name": "Toggle Security",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/dashboard/arm-security?home_id={{homeId}}&armed=true",
+              "query": [
+                {"key": "home_id", "value": "{{homeId}}"},
+                {"key": "armed", "value": "true"}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Homes",
+      "item": [
+        {
+          "name": "List Homes",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var response = pm.response.json();",
+                  "if (response.data && response.data.length > 0) {",
+                  "  pm.collectionVariables.set('homeId', response.data[0].id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/homes"
+          }
+        },
+        {
+          "name": "Create Home",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"My New Home\",\n  \"address\": \"456 Smart Avenue\",\n  \"latitude\": 37.7749,\n  \"longitude\": -122.4194,\n  \"timezone\": \"America/Los_Angeles\"\n}"
+            },
+            "url": "{{baseUrl}}/homes"
+          }
+        },
+        {
+          "name": "Get Home",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/homes/{{homeId}}"
+          }
+        },
+        {
+          "name": "Update Home",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Home Name\"\n}"
+            },
+            "url": "{{baseUrl}}/homes/{{homeId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rooms",
+      "item": [
+        {
+          "name": "List Rooms",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/rooms?home_id={{homeId}}",
+              "query": [{"key": "home_id", "value": "{{homeId}}"}]
+            }
+          }
+        },
+        {
+          "name": "Create Room",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"home_id\": \"{{homeId}}\",\n  \"name\": \"Office\",\n  \"room_type\": \"office\",\n  \"icon\": \"briefcase\",\n  \"floor\": 1\n}"
+            },
+            "url": "{{baseUrl}}/rooms"
+          }
+        },
+        {
+          "name": "Get Room with Devices",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/rooms/{{roomId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Devices",
+      "item": [
+        {
+          "name": "List Devices",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/devices?home_id={{homeId}}",
+              "query": [{"key": "home_id", "value": "{{homeId}}"}]
+            }
+          }
+        },
+        {
+          "name": "Register Device",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"home_id\": \"{{homeId}}\",\n  \"name\": \"Smart Plug\",\n  \"device_type\": \"plug\",\n  \"manufacturer\": \"SmartHome Inc.\",\n  \"model\": \"SH-PLUG-100\",\n  \"power_rating_watts\": 1000,\n  \"room\": \"Kitchen\"\n}"
+            },
+            "url": "{{baseUrl}}/devices"
+          }
+        },
+        {
+          "name": "Get Device",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/devices/{{deviceId}}"
+          }
+        },
+        {
+          "name": "Control Device - Turn On",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"turn_on\",\n  \"source\": \"user\"\n}"
+            },
+            "url": "{{baseUrl}}/devices/{{deviceId}}/control"
+          }
+        },
+        {
+          "name": "Control Device - Toggle",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"toggle\",\n  \"source\": \"user\"\n}"
+            },
+            "url": "{{baseUrl}}/devices/{{deviceId}}/control"
+          }
+        },
+        {
+          "name": "Get Device Status",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/devices/{{deviceId}}/status"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Scenes",
+      "item": [
+        {
+          "name": "List Scenes",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/scenes?home_id={{homeId}}",
+              "query": [{"key": "home_id", "value": "{{homeId}}"}]
+            }
+          }
+        },
+        {
+          "name": "Create Scene",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"home_id\": \"{{homeId}}\",\n  \"name\": \"Movie Night\",\n  \"description\": \"Dim lights and turn on TV\",\n  \"icon\": \"film\",\n  \"is_favorite\": true,\n  \"actions\": [\n    {\"device_id\": \"{{deviceId}}\", \"state\": {\"isOn\": true, \"brightness\": 30}}\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/scenes"
+          }
+        },
+        {
+          "name": "Activate Scene",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/scenes/{{sceneId}}/activate"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Automations",
+      "item": [
+        {
+          "name": "List Automation Rules",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/automations/rules?home_id={{homeId}}",
+              "query": [{"key": "home_id", "value": "{{homeId}}"}]
+            }
+          }
+        },
+        {
+          "name": "Create Automation Rule",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"home_id\": \"{{homeId}}\",\n  \"name\": \"Turn off lights at midnight\",\n  \"description\": \"Automatically turn off all lights at midnight\",\n  \"trigger_type\": \"schedule\",\n  \"trigger_config\": {\"cron\": \"0 0 * * *\", \"time\": \"00:00\"},\n  \"action_type\": \"turn_off\",\n  \"action_config\": {},\n  \"target_device_ids\": [\"{{deviceId}}\"]\n}"
+            },
+            "url": "{{baseUrl}}/automations/rules"
+          }
+        },
+        {
+          "name": "Get Automation Logs",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/automations/logs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Energy",
+      "item": [
+        {
+          "name": "Get Realtime Energy",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/energy/realtime?home_id={{homeId}}",
+              "query": [{"key": "home_id", "value": "{{homeId}}"}]
+            }
+          }
+        },
+        {
+          "name": "Get Energy Summary",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/energy/summary?period=today&home_id={{homeId}}",
+              "query": [
+                {"key": "period", "value": "today"},
+                {"key": "home_id", "value": "{{homeId}}"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Energy History",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/energy/history?start=2024-01-01T00:00:00&end=2024-12-31T23:59:59&interval=daily",
+              "query": [
+                {"key": "start", "value": "2024-01-01T00:00:00"},
+                {"key": "end", "value": "2024-12-31T23:59:59"},
+                {"key": "interval", "value": "daily"}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Activity Logs",
+      "item": [
+        {
+          "name": "List Activity Logs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/logs?home_id={{homeId}}&page=1&page_size=50",
+              "query": [
+                {"key": "home_id", "value": "{{homeId}}"},
+                {"key": "page", "value": "1"},
+                {"key": "page_size", "value": "50"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Unread Count",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/logs/unread?home_id={{homeId}}",
+              "query": [{"key": "home_id", "value": "{{homeId}}"}]
+            }
+          }
+        },
+        {
+          "name": "Mark All as Read",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{baseUrl}}/logs/read-all?home_id={{homeId}}",
+              "query": [{"key": "home_id", "value": "{{homeId}}"}]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "AI & Insights",
+      "item": [
+        {
+          "name": "Get AI Insights",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/ai/insights?home_id={{homeId}}",
+              "query": [{"key": "home_id", "value": "{{homeId}}"}]
+            }
+          }
+        },
+        {
+          "name": "Get AI Predictions",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/ai/predictions"
+          }
+        },
+        {
+          "name": "Get Usage Patterns",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/ai/patterns"
+          }
+        }
+      ]
+    }
+  ]
+}

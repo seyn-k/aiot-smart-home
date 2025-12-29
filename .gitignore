@@ -64,5 +64,7 @@ Thumbs.db
 docker-compose.override.yml
 
 # Alembic
-alembic/versions/*.py
+# alembic/versions/*.py
 !alembic/versions/.gitkeep
+
+frontend/

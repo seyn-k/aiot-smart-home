@@ -43,6 +43,13 @@ class Settings(BaseSettings):
     ml_model_path: str = "./models"
     prediction_confidence_threshold: float = 0.85
     
+    # External APIs
+    openweather_api_key: str = ""
+    
+    # Rate Limiting
+    rate_limit_window_ms: int = 60000
+    rate_limit_max: int = 100
+    
     # CORS
     cors_origins: List[str] = ["http://localhost:3000", "http://localhost:5173"]
     

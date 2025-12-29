@@ -18,19 +18,27 @@ from app.core.database import Base
 class TriggerType(str, PyEnum):
     """Types of automation triggers."""
     TIME = "time"           # Time-based scheduling
+    SCHEDULE = "schedule"   # Cron-based scheduling
     PATTERN = "pattern"     # Usage pattern based
     THRESHOLD = "threshold" # Energy threshold based
     PRESENCE = "presence"   # User presence detection
+    SENSOR = "sensor"       # Sensor value trigger
+    DEVICE_STATE = "device_state"  # Device state change
+    GEOFENCE = "geofence"   # Location-based trigger
     AI_PREDICTION = "ai_prediction"  # AI model prediction
+    MANUAL = "manual"       # Manual trigger only
 
 
 class ActionType(str, PyEnum):
     """Types of automation actions."""
     TURN_ON = "turn_on"
     TURN_OFF = "turn_off"
+    TOGGLE = "toggle"
     SET_LEVEL = "set_level"
+    SET_VALUE = "set_value"
     NOTIFY = "notify"
     SCENE = "scene"
+    CUSTOM = "custom"
 
 
 class AutomationRule(Base):

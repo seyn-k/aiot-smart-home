@@ -78,7 +78,7 @@ class Device(Base):
     is_on: Mapped[bool] = mapped_column(Boolean, default=False)
     power_rating_watts: Mapped[Optional[int]] = mapped_column(Integer)
     room: Mapped[Optional[str]] = mapped_column(String(50))
-    metadata: Mapped[dict] = mapped_column(JSON, default=dict)
+    device_metadata: Mapped[dict] = mapped_column(JSON, default=dict)
     last_seen_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), 

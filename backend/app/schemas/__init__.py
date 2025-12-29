@@ -19,6 +19,18 @@ from app.schemas.automation import (
 from app.schemas.common import (
     APIResponse, PaginatedResponse, ErrorResponse
 )
+from app.schemas.room import (
+    RoomCreate, RoomUpdate, RoomResponse, RoomWithDevicesResponse
+)
+from app.schemas.scene import (
+    SceneCreate, SceneUpdate, SceneResponse, SceneActivationResponse
+)
+from app.schemas.activity_log import (
+    ActivityLogCreate, ActivityLogResponse, ActivityLogListResponse
+)
+from app.schemas.dashboard import (
+    DashboardSummaryResponse, WeatherResponse, QuickStatsResponse, HomeSettingsUpdate
+)
 
 __all__ = [
     "UserCreate", "UserUpdate", "UserResponse",
@@ -30,5 +42,10 @@ __all__ = [
     "EnergySummaryResponse", "EnergyHistoryRequest",
     "AutomationRuleCreate", "AutomationRuleUpdate",
     "AutomationRuleResponse", "AutomationLogResponse",
-    "APIResponse", "PaginatedResponse", "ErrorResponse"
+    "APIResponse", "PaginatedResponse", "ErrorResponse",
+    "RoomCreate", "RoomUpdate", "RoomResponse", "RoomWithDevicesResponse",
+    "SceneCreate", "SceneUpdate", "SceneResponse", "SceneActivationResponse",
+    "ActivityLogCreate", "ActivityLogResponse", "ActivityLogListResponse",
+    "DashboardSummaryResponse", "WeatherResponse", "QuickStatsResponse", "HomeSettingsUpdate"
 ]
+

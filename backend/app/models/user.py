@@ -118,6 +118,16 @@ class Home(Base):
         back_populates="home",
         cascade="all, delete-orphan"
     )
+    rooms: Mapped[List["Room"]] = relationship(
+        "Room",
+        back_populates="home",
+        cascade="all, delete-orphan"
+    )
+    scenes: Mapped[List["Scene"]] = relationship(
+        "Scene",
+        back_populates="home",
+        cascade="all, delete-orphan"
+    )
     
     def __repr__(self) -> str:
         return f"<Home {self.name}>"
@@ -198,3 +208,6 @@ class UserSession(Base):
 # Import for relationship references
 from app.models.device import Device
 from app.models.automation import AutomationRule
+from app.models.room import Room
+from app.models.scene import Scene
+
