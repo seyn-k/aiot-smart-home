@@ -1,12 +1,19 @@
+# Node / Frontend
+node_modules/
+.next/
+dist/
+build/
+.env
+.env.local
+.DS_Store
+
 # Python
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
 .Python
-build/
 develop-eggs/
-dist/
 downloads/
 eggs/
 .eggs/
@@ -34,8 +41,6 @@ env/
 *~
 
 # Environment files
-.env
-.env.local
 .env.*.local
 
 # Testing
@@ -57,7 +62,6 @@ models/*.joblib
 logs/
 
 # OS
-.DS_Store
 Thumbs.db
 
 # Docker
