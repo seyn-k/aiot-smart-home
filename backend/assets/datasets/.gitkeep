@@ -1,0 +1,2 @@
+# This file ensures the datasets folder is tracked by Git
+# Actual dataset files (*.csv, *.xlsx, etc.) are ignored

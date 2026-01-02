@@ -71,4 +71,16 @@ docker-compose.override.yml
 # alembic/versions/*.py
 !alembic/versions/.gitkeep
 
+# Datasets (keep folder structure, ignore data files)
+backend/assets/datasets/*.csv
+backend/assets/datasets/*.xlsx
+backend/assets/datasets/*.json
+backend/assets/datasets/*.parquet
+!backend/assets/datasets/.gitkeep
+!backend/assets/datasets/README.md
+
+# Firebase Service Account (security)
+firebase-service-account.json
+*-firebase-adminsdk-*.json
+
 frontend/

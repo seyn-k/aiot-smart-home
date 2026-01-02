@@ -15,6 +15,9 @@ services:
       - SECRET_KEY=your-super-secret-key-change-in-production-minimum-32-chars
       - JWT_SECRET_KEY=your-jwt-secret-key-change-in-production-minimum-32-chars
       - DEBUG=true
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/firebase-service-account.json
+      - FIREBASE_PROJECT_ID=aiot-smarthome
+      - FIREBASE_API_KEY=AIzaSyA1cxbVCzhwafERQhJc4CbYFZ2-Ad-lqJs
     depends_on:
       - postgres
       - redis
@@ -85,6 +88,7 @@ volumes:
   mqtt_data:
   mqtt_log:
   kafka_data:
+
 
 networks:
   aiot-network:

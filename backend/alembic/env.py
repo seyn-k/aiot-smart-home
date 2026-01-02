@@ -25,7 +25,12 @@ target_metadata = Base.metadata
 def get_url():
     """Get database URL from environment."""
     import os
-    return os.getenv("DATABASE_URL", "postgresql+asyncpg://postgres:password@localhost:5432/aiot_smarthome")
+    url = os.getenv("DATABASE_URL", "postgresql+asyncpg://postgres:postgres@localhost:5432/aiot_smarthome")
+    if url.startswith("postgres://"):
+        url = url.replace("postgres://", "postgresql+asyncpg://", 1)
+    if url.startswith("postgresql://"):
+        url = url.replace("postgresql://", "postgresql+asyncpg://", 1)
+    return url
 
 
 def run_migrations_offline() -> None:

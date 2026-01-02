@@ -1,5 +1,5 @@
-# Build stage
-FROM python:3.11-slim as builder
+# Build stage - use specific stable Debian version
+FROM python:3.11-slim-bookworm AS builder
 
 WORKDIR /app
 
@@ -13,13 +13,13 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Production stage
-FROM python:3.11-slim
+FROM python:3.11-slim-bookworm
 
 WORKDIR /app
 
-# Install curl for health checks
+# Install curl for health checks (skip if fails - not critical)
 RUN apt-get update && apt-get install -y --no-install-recommends curl \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/* || true
 
 # Copy installed packages from builder
 COPY --from=builder /usr/local/lib/python3.11/site-packages /usr/local/lib/python3.11/site-packages

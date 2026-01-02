@@ -68,21 +68,68 @@ async def login(
     """
     Authenticate user and return JWT tokens.
     
-    - Validates credentials
-    - Returns access and refresh tokens
+    - First tries local database authentication
+    - Falls back to Firebase Authentication if enabled
+    - Auto-creates local user from Firebase if needed
     """
     user_repo = UserRepository(db)
-    
-    # Find user
     user = await user_repo.get_by_email(credentials.email)
-    if not user:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid email or password"
-        )
+    authenticated = False
     
-    # Verify password
-    if not verify_password(credentials.password, user.password_hash):
+    # Try local database authentication first
+    if user and verify_password(credentials.password, user.password_hash):
+        authenticated = True
+    
+    # If local auth failed, try Firebase Authentication
+    if not authenticated:
+        try:
+            from app.core.firebase import FIREBASE_ENABLED
+            if FIREBASE_ENABLED:
+                import firebase_admin.auth as firebase_auth
+                try:
+                    # Verify user exists in Firebase by getting their record
+                    firebase_user = firebase_auth.get_user_by_email(credentials.email)
+                    
+                    # Try to sign in with password using Firebase REST API
+                    import httpx
+                    from app.config import settings
+                    
+                    # Use Firebase Auth REST API to verify password
+                    firebase_api_key = settings.firebase_api_key
+                    if firebase_api_key:
+                        async with httpx.AsyncClient() as client:
+                            response = await client.post(
+                                f"https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key={firebase_api_key}",
+                                json={
+                                    "email": credentials.email,
+                                    "password": credentials.password,
+                                    "returnSecureToken": True
+                                }
+                            )
+                            if response.status_code == 200:
+                                authenticated = True
+                                
+                                # Auto-create user in local DB if not exists
+                                if not user:
+                                    from app.core.security import hash_password
+                                    user = await user_repo.create(
+                                        email=credentials.email,
+                                        password=credentials.password,
+                                        full_name=firebase_user.display_name or credentials.email.split('@')[0]
+                                    )
+                                    # Create default home for user
+                                    from app.repositories.user_repository import HomeRepository
+                                    home_repo = HomeRepository(db)
+                                    await home_repo.create(
+                                        user_id=user.id,
+                                        name=f"{user.full_name or 'My'}'s Smart Home"
+                                    )
+                except Exception as e:
+                    print(f"Firebase auth attempt failed: {e}")
+        except ImportError:
+            pass
+    
+    if not authenticated or not user:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid email or password"

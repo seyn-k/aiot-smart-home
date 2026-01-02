@@ -1,0 +1,82 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+develop-eggs/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
+Lib/
+Scripts/
+Include/
+pyvenv.cfg
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# ML Models (large files)
+models/*.h5
+models/*.pkl
+models/*.joblib
+
+# Logs
+*.log
+logs/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Firebase Service Account (security)
+firebase-service-account.json
+*-firebase-adminsdk-*.json
+
+# Large dataset files
+assets/datasets/*.csv
+assets/datasets/*.xlsx
+assets/datasets/*.json
+assets/datasets/*.parquet
+!assets/datasets/.gitkeep
+!assets/datasets/README.md
+
+# Alembic
+alembic/versions/__pycache__/
+
+# Docker volumes
+postgres_data/
+redis_data/

@@ -5,7 +5,7 @@ from fastapi import APIRouter
 
 from app.api.v1.endpoints import (
     auth, users, homes, devices, energy, automation, ai, websocket,
-    rooms, scenes, logs, dashboard
+    rooms, scenes, logs, dashboard, readings
 )
 
 router = APIRouter()
@@ -22,5 +22,7 @@ router.include_router(automation.router, prefix="/automations", tags=["Automatio
 router.include_router(ai.router, prefix="/ai", tags=["AI/ML"])
 router.include_router(logs.router, prefix="/logs", tags=["Activity Logs"])
 router.include_router(dashboard.router, prefix="/dashboard", tags=["Dashboard"])
+router.include_router(readings.router, tags=["Home Readings"])
 router.include_router(websocket.router, tags=["WebSocket"])
+
 

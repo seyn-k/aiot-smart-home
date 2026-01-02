@@ -20,6 +20,15 @@ class Settings(BaseSettings):
     # Database
     database_url: str = Field(..., description="PostgreSQL connection URL")
     database_pool_size: int = 20
+
+    @property
+    def async_database_url(self) -> str:
+        """Ensure database URL is asyncpg compatible."""
+        if self.database_url and self.database_url.startswith("postgres://"):
+            return self.database_url.replace("postgres://", "postgresql+asyncpg://", 1)
+        if self.database_url and self.database_url.startswith("postgresql://"):
+            return self.database_url.replace("postgresql://", "postgresql+asyncpg://", 1)
+        return self.database_url
     
     # Redis
     redis_url: str = "redis://localhost:6379/0"
@@ -53,10 +62,21 @@ class Settings(BaseSettings):
     # CORS
     cors_origins: List[str] = ["http://localhost:3000", "http://localhost:5173"]
     
+    # Firebase (Optional - for Firebase Authentication support)
+    firebase_project_id: str = ""
+    firebase_api_key: str = ""
+    firebase_auth_domain: str = ""
+    firebase_storage_bucket: str = ""
+    firebase_messaging_sender_id: str = ""
+    firebase_app_id: str = ""
+    firebase_measurement_id: str = ""
+    google_application_credentials: str = ""
+    
     class Config:
         env_file = ".env"
         env_file_encoding = "utf-8"
         case_sensitive = False
+        extra = "ignore"  # Ignore extra environment variables
 
 
 @lru_cache()
